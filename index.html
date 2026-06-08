@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reema's Kitchen Vibes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0d0d10;
+      --bg2:#14141a;
+      --card:#17171f;
+      --card2:#1e1e28;
+      --text:#f5f1ea;
+      --muted:#b5b0a8;
+      --accent:#ff8c42;
+      --accent2:#ffb36b;
+      --line:rgba(255,255,255,.08);
+      --shadow:0 18px 50px rgba(0,0,0,.45);
+      --radius:24px;
+      --max:1200px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:'Inter',sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255,140,66,.16), transparent 28%),
+        radial-gradient(circle at top right, rgba(255,179,107,.10), transparent 26%),
+        linear-gradient(180deg, #0b0b0f 0%, #111118 45%, #0d0d10 100%);
+      color:var(--text);
+    }
+    body::before{
+      content:'';
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      background-image:linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+      background-size:50px 50px;
+      mask-image:linear-gradient(to bottom, rgba(0,0,0,.18), transparent 80%);
+    }
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%;display:block}
+    .container{max-width:var(--max);margin:auto;padding:0 20px}
+    .nav{
+      position:sticky;top:0;z-index:1000;
+      backdrop-filter:blur(18px);
+      background:rgba(13,13,16,.72);
+      border-bottom:1px solid var(--line);
+    }
+    .navwrap{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:18px 0;gap:18px;
+    }
+    .logo{
+      font-family:'Cormorant Garamond',serif;
+      font-size:32px;
+      font-weight:700;
+      letter-spacing:.5px;
+    }
+    .logo span{color:var(--accent)}
+    .links{display:flex;gap:22px;flex-wrap:wrap;color:var(--muted);font-weight:500}
+    .links a:hover{color:#fff}
+    .hero{
+      padding:72px 0 28px;
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:28px;
+      align-items:center;
+    }
+    .eyebrow{
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      padding:8px 14px;
+      border:1px solid rgba(255,140,66,.3);
+      border-radius:999px;
+      color:var(--accent2);
+      background:rgba(255,140,66,.06);
+      margin-bottom:18px;
+      font-size:14px;
+    }
+    h1{
+      font-family:'Cormorant Garamond',serif;
+      font-size:clamp(52px,7vw,86px);
+      line-height:.92;
+      margin:0 0 18px;
+      letter-spacing:.3px;
+    }
+    .hero p{
+      margin:0 0 28px;
+      color:var(--muted);
+      line-height:1.8;
+      max-width:620px;
+      font-size:17px;
+    }
+    .actions{display:flex;gap:14px;flex-wrap:wrap}
+    .btn{
+      padding:14px 22px;
+      border-radius:999px;
+      font-weight:700;
+      transition:.25s ease;
+      border:1px solid transparent;
+    }
+    .btn-primary{
+      background:linear-gradient(135deg,var(--accent),var(--accent2));
+      color:#1b120b;
+      box-shadow:0 12px 28px rgba(255,140,66,.25);
+    }
+    .btn-primary:hover{transform:translateY(-2px)}
+    .btn-dark{
+      background:rgba(255,255,255,.03);
+      border-color:var(--line);
+      color:#fff;
+    }
+    .btn-dark:hover{border-color:rgba(255,140,66,.45);background:rgba(255,140,66,.08)}
+    .hero-card{
+      position:relative;
+      border-radius:30px;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      border:1px solid var(--line);
+    }
+    .hero-card img{
+      width:100%;
+      height:560px;
+      object-fit:cover;
+      filter:saturate(1.05) contrast(1.05);
+    }
+    .hero-overlay{
+      position:absolute;
+      inset:auto 18px 18px 18px;
+      background:rgba(16,16,22,.72);
+      backdrop-filter:blur(14px);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:22px;
+      padding:18px;
+    }
+    .hero-overlay h3{
+      margin:0 0 8px;
+      font-family:'Cormorant Garamond',serif;
+      font-size:28px;
+    }
+    .hero-overlay p{margin:0;color:var(--muted);line-height:1.6}
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:16px;
+      margin-top:24px;
+    }
+    .stat{
+      background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:18px;
+      text-align:center;
+    }
+    .stat strong{
+      display:block;
+      font-size:26px;
+      color:var(--accent2);
+      margin-bottom:6px;
+    }
+    .section{padding:34px 0 74px}
+    .section h2{
+      font-family:'Cormorant Garamond',serif;
+      font-size:42px;
+      margin:0 0 12px;
+    }
+    .section .lead{
+      color:var(--muted);
+      max-width:760px;
+      line-height:1.8;
+      margin:0 0 26px;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:22px;
+    }
+    .card{
+      background:linear-gradient(180deg,var(--card),var(--card2));
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      transition:.25s ease;
+    }
+    .card:hover{transform:translateY(-6px)}
+    .card img{
+      width:100%;
+      height:250px;
+      object-fit:cover;
+    }
+    .card-body{padding:18px}
+    .tag{
+      display:inline-block;
+      padding:7px 12px;
+      border-radius:999px;
+      background:rgba(255,140,66,.12);
+      border:1px solid rgba(255,140,66,.22);
+      color:var(--accent2);
+      font-size:12px;
+      font-weight:700;
+      letter-spacing:.5px;
+      text-transform:uppercase;
+      margin-bottom:12px;
+    }
+    .card h3{
+      margin:0 0 10px;
+      font-size:24px;
+      font-family:'Cormorant Garamond',serif;
+      letter-spacing:.2px;
+    }
+    .card p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.7;
+    }
+    .about{
+      display:grid;
+      grid-template-columns:.95fr 1.05fr;
+      gap:24px;
+      align-items:center;
+    }
+    .about-box{
+      background:rgba(255,255,255,.03);
+      border:1px solid var(--line);
+      border-radius:30px;
+      padding:26px;
+    }
+    .about-box ul{
+      margin:16px 0 0;
+      padding-left:18px;
+      color:var(--muted);
+      line-height:1.9;
+    }
+    .newsletter{
+      background:linear-gradient(135deg, rgba(255,140,66,.18), rgba(255,179,107,.10));
+      border:1px solid rgba(255,140,66,.20);
+      border-radius:30px;
+      padding:30px;
+      display:grid;
+      grid-template-columns:1fr auto;
+      gap:20px;
+      align-items:center;
+    }
+    .newsletter p{margin:8px 0 0;color:var(--muted)}
+    .newsletter form{display:flex;gap:10px;flex-wrap:wrap}
+    .newsletter input{
+      min-width:260px;
+      padding:14px 16px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:#0f0f14;
+      color:#fff;
+      outline:none;
+    }
+    .newsletter button{
+      padding:14px 22px;
+      border:none;
+      border-radius:999px;
+      background:linear-gradient(135deg,var(--accent),var(--accent2));
+      color:#1b120b;
+      font-weight:800;
+      cursor:pointer;
+    }
+    .footer{
+      padding:26px 0 40px;
+      text-align:center;
+      color:var(--muted);
+      font-size:14px;
+      border-top:1px solid var(--line);
+    }
+    @media (max-width: 960px){
+      .hero,.about,.newsletter,.grid{grid-template-columns:1fr}
+      .hero-card img{height:420px}
+      .stats{grid-template-columns:1fr}
+      .navwrap{flex-direction:column;align-items:flex-start}
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container navwrap">
+      <div class="logo">Reema's <span>Kitchen Vibes</span></div>
+      <nav class="links">
+        <a href="#home">Home</a>
+        <a href="#recipes">Recipes</a>
+        <a href="#story">Story</a>
+        <a href="#subscribe">Subscribe</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home" class="container hero">
+    <div>
+      <div class="eyebrow">Dark. Stylish. Homemade.</div>
+      <h1>Cooking that feels warm, bold, and beautifully personal.</h1>
+      <p>
+        Welcome to Reema's Kitchen Vibes — a stylish food blog for sharing your recipes,
+        kitchen moods, and delicious creations in a premium dark theme.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#recipes">See Recipes</a>
+        <a class="btn btn-dark" href="#subscribe">Get Updates</a>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><strong>25+</strong>Recipes</div>
+        <div class="stat"><strong>Daily</strong>Fresh Posts</div>
+        <div class="stat"><strong>100%</strong>Homemade</div>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1200&q=80" alt="Styled food bowl">
+      <div class="hero-overlay">
+        <h3>Taste the vibe</h3>
+        <p>Elegant plating, moody visuals, and recipes that make every scroll feel special.</p>
+      </div>
+    </div>
+  </main>
+
+  <section id="recipes" class="section container">
+    <h2>Featured Recipes</h2>
+    <p class="lead">These are sample cards — you can replace them with your real recipes, ingredients, and steps anytime.</p>
+
+    <div class="grid">
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=900&q=80" alt="Chocolate dessert">
+        <div class="card-body">
+          <span class="tag">Dessert</span>
+          <h3>Midnight Chocolate Jar</h3>
+          <p>Rich layers of chocolate cream, crumbs, and a glossy finish for a dramatic sweet treat.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1529042410759-befb1204b468?auto=format&fit=crop&w=900&q=80" alt="Pasta plate">
+        <div class="card-body">
+          <span class="tag">Dinner</span>
+          <h3>Creamy Velvet Pasta</h3>
+          <p>A silky, comforting pasta dish with a restaurant-style feel, made simple at home.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80" alt="Styled meal">
+        <div class="card-body">
+          <span class="tag">Special</span>
+          <h3>Signature Kitchen Platter</h3>
+          <p>A beautiful mix of flavors and colors that reflects the heart of your food blog.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="story" class="section container">
+    <h2>Your Story</h2>
+    <div class="about">
+      <div class="hero-card">
+        <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1200&q=80" alt="Cooking scene">
+      </div>
+      <div class="about-box">
+        <p class="lead" style="margin-bottom:0;">
+          Reema's Kitchen Vibes is built for a personal brand — where each recipe feels intimate,
+          visual, and memorable.
+        </p>
+        <ul>
+          <li>Share recipes with your own voice.</li>
+          <li>Add mood-based categories like cozy, spicy, sweet, and quick meals.</li>
+          <li>Use dark visuals to make food photos stand out.</li>
+          <li>Keep the typography stylish and readable.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="subscribe" class="section container">
+    <div class="newsletter">
+      <div>
+        <h2 style="margin:0;">Join the Kitchen Vibes</h2>
+        <p>Get notified when a new recipe drops.</p>
+      </div>
+      <form>
+        <input type="email" placeholder="Enter your email" required />
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    © 2026 Reema's Kitchen Vibes. Crafted with a dark, stylish food-blog aesthetic.
+  </footer>
+</body>
+</html>
